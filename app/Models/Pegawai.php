@@ -18,6 +18,7 @@ class Pegawai extends Model
         'alamat',
         'no_hp',
         'email',
+        'foto',
         'jabatan_id',
         'departemen_id',
         'tanggal_masuk',
