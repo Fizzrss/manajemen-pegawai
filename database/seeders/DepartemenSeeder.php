@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\Departemen;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
 
 class DepartemenSeeder extends Seeder
 {
@@ -36,10 +36,17 @@ class DepartemenSeeder extends Seeder
         ];
 
         foreach ($departemens as $departemen) {
-            DB::table('departemens')->updateOrInsert(
+            $record = Departemen::updateOrCreate(
                 ['nama_departemen' => $departemen['nama_departemen']],
                 $departemen
             );
+
+            if ($record->created_at === null) {
+                $record->update([
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
         }
     }
 }

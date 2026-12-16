@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             JabatanSeeder::class,
             DepartemenSeeder::class,
             AdminSeeder::class,
+            PegawaiSeeder::class,
         ]);
     }
 }

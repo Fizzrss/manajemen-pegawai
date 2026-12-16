@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\Jabatan;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
 
 class JabatanSeeder extends Seeder
 {
@@ -36,10 +36,17 @@ class JabatanSeeder extends Seeder
         ];
 
         foreach ($jabatans as $jabatan) {
-            DB::table('jabatans')->updateOrInsert(
+            $record = Jabatan::updateOrCreate(
                 ['nama_jabatan' => $jabatan['nama_jabatan']],
                 $jabatan
             );
+
+            if ($record->created_at === null) {
+                $record->update([
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
         }
     }
 }
