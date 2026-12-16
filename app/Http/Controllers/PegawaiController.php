@@ -164,7 +164,7 @@ class PegawaiController extends Controller
             'tempat_lahir' => ['nullable', 'string', 'max:100'],
             'tanggal_lahir' => ['nullable', 'date', 'before_or_equal:today'],
             'alamat' => ['nullable', 'string', 'max:1000'],
-            'no_hp' => ['nullable', 'string', 'max:20'],
+            'no_hp' => ['nullable', 'regex:/^[0-9]+$/', 'max:20'],
             'email' => [
                 'nullable',
                 'email',
@@ -182,6 +182,8 @@ class PegawaiController extends Controller
             'nama.required' => 'Nama lengkap wajib diisi.',
             'jenis_kelamin.required' => 'Jenis kelamin wajib dipilih.',
             'tanggal_lahir.before_or_equal' => 'Tanggal lahir tidak boleh melebihi hari ini.',
+            'no_hp.regex' => 'Nomor HP hanya boleh berisi angka.',
+            'no_hp.max' => 'Nomor HP maksimal 15 karakter.',
             'email.email' => 'Format email tidak valid.',
             'email.unique' => 'Email sudah digunakan oleh pegawai lain.',
             'jabatan_id.required' => 'Jabatan wajib dipilih.',

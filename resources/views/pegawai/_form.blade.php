@@ -195,12 +195,15 @@
             Nomor HP
         </label>
         <input id="no_hp"
-               name="no_hp"
-               type="text"
-               value="{{ old('no_hp', $pegawai->no_hp ?? '') }}"
-               maxlength="20"
-               placeholder="Contoh: 081234567890"
-               class="w-full rounded-xl border {{ $errors->has('no_hp') ? 'border-red-400' : 'border-[#E5E7EB]' }} bg-white px-3.5 py-2.5 text-sm text-[#1F2937] outline-none transition focus:border-[#7C3AED] focus:ring-3 focus:ring-purple-200">
+            name="no_hp"
+            type="text"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            value="{{ old('no_hp', $pegawai->no_hp ?? '') }}"
+            maxlength="15"
+            oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+            placeholder="Contoh: 081234567890"
+            class="w-full rounded-xl border {{ $errors->has('no_hp') ? 'border-red-400' : 'border-[#E5E7EB]' }} bg-white px-3.5 py-2.5 text-sm text-[#1F2937] outline-none transition focus:border-[#7C3AED] focus:ring-3 focus:ring-purple-200">
         @error('no_hp')
             <p class="mt-1 text-xs font-medium text-red-600">{{ $message }}</p>
         @enderror
